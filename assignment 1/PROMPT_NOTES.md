@@ -14,3 +14,12 @@ Request (saved as given):
 > - Put the photo in a fixed-size box so the sizes never jump while it loads.
 >
 > Hand back a working Next.js page with Tailwind CSS that I can run locally and open at phone size. Also save this request in a file called PROMPT_NOTES.md.
+
+Slow 4G phone trace request (saved as given):
+
+> Start the Next.js dev server if it isn't running. Then use Chrome DevTools MCP to record a performance trace of the Pegasus 43 shoe page, from first paint to fully loaded.
+>
+> Phone screen: 375 x 812 CSS px viewport, 3x pixel density, mobile on.
+> Network and CPU: throttle to Slow 4G with 150 ms round trip and 1638.4 Kbps, plus a 4x CPU slowdown.
+>
+> Hand back: each element that moves the element with data-testid="size-grid", how many px it moves the grid, and when in the load it happens. Don't change any code yet.
