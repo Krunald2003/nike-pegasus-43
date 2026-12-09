@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import stock from "../Pegasus 43 size and stock list.json";
+import stock from "../Pegasus Size and Stock Snapshot, 8 December 2026.json";
 
 const sizes = [...stock].sort((a, b) => a.display_order - b.display_order);
 const { product_name, colorway, price } = sizes[0];
