@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pegasus 43 – Launch</title>
+<style>
+  :root { --ink:#111; --muted:#707072; --line:#e5e5e5; --bg:#f5f5f5; --volt:#d7ff3a; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; max-width:375px; margin:0 auto; padding-bottom:110px; }
+  section { padding:20px 16px; border-bottom:1px solid var(--line); }
+  h2 { font-size:18px; font-weight:600; margin-bottom:12px; }
+
+  /* carousel */
+  .carousel { width:300px; height:300px; margin:16px auto 0; display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .carousel::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 300px; height:300px; scroll-snap-align:center; display:grid; place-items:center; background:var(--bg); }
+  .slide svg { width:80%; }
+  .dots { display:flex; justify-content:center; gap:6px; padding:10px 0; }
+  .dots span { width:6px; height:6px; border-radius:50%; background:#ccc; }
+  .dots span.on { background:var(--ink); width:18px; border-radius:3px; }
+
+  .launch { display:inline-block; font-size:12px; font-weight:600; color:#c75300; margin-bottom:4px; }
+  h1 { font-size:24px; font-weight:600; line-height:1.2; }
+  .sub { color:var(--muted); font-size:15px; margin-top:4px; }
+  .price { font-size:20px; font-weight:600; }
+
+  /* sizes */
+  .sizes { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .size { position:relative; min-height:48px; border:1px solid var(--line); border-radius:999px; background:#fff; font:inherit; font-size:14px; cursor:pointer; }
+  .size[aria-pressed="true"] { border:2px solid var(--ink); }
+  .size:disabled { color:#bbb; background:var(--bg); text-decoration:line-through; cursor:not-allowed; }
+  .tag { position:absolute; top:-9px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:10px; font-weight:600; padding:2px 6px; border-radius:999px; text-decoration:none; }
+  .tag.low { background:#fff3e0; color:#c75300; }
+  .tag.restock { background:var(--volt); color:var(--ink); }
+  .hint { font-size:13px; color:var(--muted); margin-top:10px; min-height:18px; }
+
+  .desc p { line-height:1.6; color:#333; }
+  .desc ul { margin-top:10px; padding-left:18px; line-height:1.8; }
+
+  /* reviews */
+  .stars { color:var(--ink); letter-spacing:2px; }
+  .review { padding:14px 0; border-top:1px solid var(--line); }
+  .review b { display:block; margin:4px 0; }
+  .review small { color:var(--muted); }
+
+  /* related */
+  .related { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; }
+  .card { flex:0 0 60%; scroll-snap-align:start; }
+  .card .img { aspect-ratio:1; background:var(--bg); display:grid; place-items:center; font-size:48px; border-radius:4px; }
+  .card p { font-size:14px; margin-top:8px; } .card .muted { color:var(--muted); margin-top:2px; }
+
+  /* sticky CTA */
+  .cta { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:375px; display:flex; gap:8px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--line); }
+  .btn { min-height:56px; border-radius:999px; font:inherit; font-size:16px; font-weight:600; cursor:pointer; }
+  .add { flex:1; background:var(--ink); color:#fff; border:0; }
+  .add:active { background:#333; }
+  .save { width:56px; background:#fff; border:1px solid #ccc; font-size:22px; }
+  .save[aria-pressed="true"] { color:#d33; }
+  :focus-visible { outline:2px solid #1151ff; outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Photos -->
+<div class="carousel" id="carousel" aria-label="Product photos"></div>
+<div class="dots" id="dots"></div>
+
+<!-- 2. Title -->
+<section>
+  <span class="launch">Launches 10 Dec 2026</span>
+  <h1>Pegasus 43</h1>
+  <p class="sub">Men's Road Running Shoes · Black/White-Volt</p>
+  <p class="price" style="margin-top:8px">$140</p>
+</section>
+
+<!-- 4. Sizes -->
+<section>
+  <h2>Select Size <small style="font-weight:400;color:var(--muted)">(US M / W)</small></h2>
+  <div class="sizes" id="sizes"></div>
+  <p class="hint" id="hint" aria-live="polite"></p>
+</section>
+
+<!-- 5. Description -->
+<section class="desc">
+  <h2>Description</h2>
+  <p>Your everyday workhorse, now lighter. A responsive foam midsole and a breathable engineered mesh upper keep every mile feeling smooth, from easy recovery jogs to long Sunday runs.</p>
+  <ul><li>Responsive foam cushioning</li><li>Engineered mesh upper</li><li>Waffle-inspired rubber outsole</li><li>Style: HV7521-001</li></ul>
+</section>
+
+<!-- 6. Reviews -->
+<section>
+  <h2>Reviews (128) <span class="stars">★★★★★</span> 4.7</h2>
+  <div class="review"><span class="stars">★★★★★</span><b>Best daily trainer I've owned</b><p>Comfortable out of the box, did a 20k on day one with no hot spots.</p><small>Runner_Ana · Nov 2026</small></div>
+  <div class="review"><span class="stars">★★★★☆</span><b>Fits true to size</b><p>Bouncier than the last version. Slightly narrow in the toe box.</p><small>MileHigh · Nov 2026</small></div>
+  <div class="review"><span class="stars">★★★★★</span><b>Great for marathon training</b><p>Lasted 300 miles and still feels fresh.</p><small>Dev_K · Oct 2026</small></div>
+</section>
+
+<!-- 7. Related -->
+<section>
+  <h2>Complete Your Run</h2>
+  <div class="related">
+    <div class="card"><div class="img">🧴</div><p>Running Water Bottle</p><p class="muted">$25</p></div>
+    <div class="card"><div class="img">🧢</div><p>Running Cap</p><p class="muted">$30</p></div>
+    <div class="card"><div class="img">🎽</div><p>Head Sweatband</p><p class="muted">$12</p></div>
+    <div class="card"><div class="img">🧦</div><p>Cushioned Running Socks</p><p class="muted">$18</p></div>
+  </div>
+</section>
+
+<!-- Sticky CTA -->
+<div class="cta">
+  <button class="btn add" id="add">Add to Cart</button>
+  <button class="btn save" id="save" aria-pressed="false" aria-label="Save to favourites">♡</button>
+</div>
+
+<script>
+// shortcut: data copied from "Pegasus 43 size and stock list.json" (file:// blocks fetch); load it via fetch once served.
+const SIZES = [
+ ["M 3.5 / W 5","sold_out",0],["M 4 / W 5.5","low_stock",4],["M 4.5 / W 6","in_stock",18],["M 5 / W 6.5","in_stock",26],
+ ["M 5.5 / W 7","in_stock",34],["M 6 / W 7.5","in_stock",47],["M 6.5 / W 8","in_stock",63],["M 7 / W 8.5","in_stock",88],
+ ["M 7.5 / W 9","in_stock",112],["M 8 / W 9.5","in_stock",164],["M 8.5 / W 10","in_stock",198],["M 9 / W 10.5","low_stock",3],
+ ["M 9.5 / W 11","low_stock",2],["M 10 / W 11.5","sold_out",0],["M 10.5 / W 12","in_stock",212],["M 11 / W 12.5","low_stock",5],
+ ["M 11.5 / W 13","in_stock",176],["M 12 / W 13.5","in_stock",138],["M 12.5 / W 14","in_stock",84],["M 13 / W 14.5","in_stock",71],
+ ["M 13.5 / W 15","in_stock",36],["M 14 / W 15.5","in_stock",29],["M 14.5 / W 16","in_stock",14],["M 15 / W 16.5","low_stock",1],
+ ["M 15.5 / W 17","sold_out",0],["M 16 / W 17.5","sold_out",0]];
+
+// carousel: placeholder shoe drawings until real photos are added
+const shoe = (bg, angle) => `<div class="slide" style="background:${bg}"><svg viewBox="0 0 200 100" style="transform:rotate(${angle}deg)" role="img" aria-label="Pegasus 43 view">
+  <path d="M10 70 Q20 40 60 42 L95 30 Q120 25 135 45 Q170 50 190 65 L190 78 L10 80 Z" fill="#111"/>
+  <path d="M10 78 L190 76 L188 86 L14 88 Z" fill="#fff" stroke="#111"/>
+  <path d="M70 60 Q110 40 160 58" stroke="#d7ff3a" stroke-width="5" fill="none"/></svg></div>`;
+const car = document.getElementById('carousel'), dots = document.getElementById('dots');
+[['#f5f5f5',0],['#ececec',-8],['#e9f7c2',8],['#f0f0f0',180]].forEach(([b,a]) => { car.insertAdjacentHTML('beforeend', shoe(b,a)); dots.append(document.createElement('span')); });
+const syncDots = () => { const i = Math.round(car.scrollLeft / car.clientWidth); [...dots.children].forEach((d,j) => d.classList.toggle('on', i===j)); };
+car.addEventListener('scroll', syncDots); syncDots();
+
+// sizes
+let picked = null;
+const grid = document.getElementById('sizes'), hint = document.getElementById('hint'), add = document.getElementById('add');
+SIZES.forEach(([label, status, qty]) => {
+  const b = document.createElement('button');
+  b.className = 'size'; b.textContent = label; b.setAttribute('aria-pressed','false');
+  if (status === 'sold_out') { b.disabled = true; b.innerHTML += '<span class="tag restock">Restock in 5 days</span>'; b.setAttribute('aria-label', label + ', sold out, restock in 5 days'); }
+  if (status === 'low_stock') b.innerHTML += `<span class="tag low">Only ${qty} left</span>`;
+  b.onclick = () => {
+    grid.querySelectorAll('[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); picked = label; hint.textContent = 'Size ' + label + ' selected';
+  };
+  grid.append(b);
+});
+
+add.onclick = () => {
+  if (!picked) { hint.textContent = 'Please select a size first.'; return; }
+  add.textContent = 'Added ✓'; setTimeout(() => add.textContent = 'Add to Cart', 1500);
+};
+const save = document.getElementById('save');
+save.onclick = () => { const on = save.getAttribute('aria-pressed') !== 'true'; save.setAttribute('aria-pressed', on); save.textContent = on ? '♥' : '♡'; };
+</script>
+</body>
+</html>
