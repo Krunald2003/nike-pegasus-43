@@ -23,3 +23,15 @@ Slow 4G phone trace request (saved as given):
 > Network and CPU: throttle to Slow 4G with 150 ms round trip and 1638.4 Kbps, plus a 4x CPU slowdown.
 >
 > Hand back: each element that moves the element with data-testid="size-grid", how many px it moves the grid, and when in the load it happens. Don't change any code yet.
+
+Vercel launch and Lighthouse request (saved as given):
+
+> make it live and run the lighthouse
+
+Full prompt used for the launch and Lighthouse run:
+
+> Make the Pegasus 43 shoe page live on Vercel from the GitHub repo Krunald2003/nike-pegasus-43, with the Vercel project's Root Directory set to the page's folder (assignment-1). Fix any build error that stops the deploy, then confirm the live address https://nike-pegasus-43-lac.vercel.app shows the page.
+>
+> Then run Lighthouse on https://nike-pegasus-43-lac.vercel.app in mobile mode with the settings from "Web Platform Slow 4G Mobile Check Profile": form factor mobile, simulated throttling, 150 ms round trip, 1638.4 Kbps, 4x CPU slowdown, and a 375 x 812 CSS px screen at 3x pixel density with mobile on.
+>
+> Check the result against the three numbers in speed-budget.json: performance score 90 or more (performance_score_min), 0 px of size-grid movement (size_grid_shift_px_max), and every size button at least 44 px (size_button_min_px). Save the full Lighthouse report as lighthouse/live-mobile.report.json and hand back the score, each budget's pass or fail, and anything that misses.
