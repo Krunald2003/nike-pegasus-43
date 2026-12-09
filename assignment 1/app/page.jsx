@@ -30,6 +30,7 @@ export default function Page() {
     <main className="mx-auto w-full max-w-[375px] pb-28">
       {/* 1. Photo: fixed 300x300 box, so nothing below moves while it loads */}
       <div
+        data-testid="main-photo"
         className="mx-auto mt-4 flex h-[300px] w-[300px] snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
         onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / 300))}
       >
@@ -50,7 +51,7 @@ export default function Page() {
         <p className="text-xs font-semibold text-orange-700">Launches 10 Dec 2026</p>
         <h1 className="text-2xl font-semibold">{product_name}</h1>
         <p className="mt-1 text-neutral-500">Men&apos;s Road Running Shoes · {colorway}</p>
-        <p className="mt-2 text-xl font-semibold">${price}</p>
+        <p data-testid="price" className="mt-2 h-7 text-xl leading-7 font-semibold">${price}</p>
       </section>
 
       {/* 3. Sizes */}
@@ -58,13 +59,14 @@ export default function Page() {
         <h2 className="mb-4 text-lg font-semibold">
           Select Size <span className="text-sm font-normal text-neutral-500">(US M / W)</span>
         </h2>
-        <div className="grid grid-cols-3 gap-x-2 gap-y-4">
+        <div data-testid="size-grid" className="grid grid-cols-3 gap-x-2 gap-y-4">
           {sizes.map((s) => {
             const soldOut = s.stock_status === "sold_out";
             const on = picked === s.size_label;
             return (
               <button
                 key={s.sku}
+                data-testid={soldOut ? "size-button-sold-out" : "size-button"}
                 disabled={soldOut}
                 aria-pressed={on}
                 aria-label={soldOut ? `${s.size_label}, sold out, restock in 5 days` : s.size_label}
